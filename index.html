@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulario de pago</title>
+
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom form styles -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8">
+                <div class="card payment-container">
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- Header -->
+                        <header class="mb-4">
+                            <h1 class="page-title mb-0">Formulario de pago</h1>
+                            <p class="text-muted small mb-0">España — todos los importes en EUR</p>
+                        </header>
+
+                        <!-- Error alert -->
+                        <div class="alert alert-danger error-card visually-hidden" id="formError" role="alert">
+                            Faltan campos por completar
+                        </div>
+
+                        <form novalidate>
+                            <!-- Row: Card number, CVC, Amount -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-lg-6">
+                                    <label for="cardNumber" class="form-label">Número de tarjeta</label>
+                                    <!-- type="tel" + inputmode sugiere el teclado numérico en móviles; pattern valida sólo dígitos -->
+                                    <input id="cardNumber" name="cardNumber" type="tel"
+                                        class="form-control form-control-lg" placeholder="1234123412341234"
+                                        autocomplete="cc-number" inputmode="numeric" maxlength="19" pattern="\d{13,19}"
+                                        required aria-describedby="cardNumberHelp" spellcheck="false" />
+                                    <div id="cardNumberHelp" class="form-text">Introduce sólo dígitos (0-9).</div>
+                                </div>
+
+                                <div class="col-6 col-sm-4 col-lg-3">
+                                    <label for="cvc" class="form-label">CVC</label>
+                                    <input id="cvc" name="cvc" type="tel" class="form-control" placeholder="000"
+                                        maxlength="4" inputmode="numeric" pattern="\d{3,4}" autocomplete="cc-csc"
+                                        required spellcheck="false" />
+                                </div>
+
+                                <div class="col-6 col-sm-4 col-lg d-flex flex-column me-lg-3">
+                                    <label for="amount" class="form-label">Importe</label>
+                                    <div class="input-group w-100">
+                                        <span class="input-group-text">€</span>
+                                        <input id="amount" name="amount" type="number" step="0.01" min="0"
+                                            class="form-control" placeholder="0.00" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Names -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="firstName" class="form-label">Nombre</label>
+                                    <input id="firstName" name="firstName" type="text" class="form-control"
+                                        placeholder="Nombre" required />
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="lastName" class="form-label">Apellido</label>
+                                    <input id="lastName" name="lastName" type="text" class="form-control"
+                                        placeholder="Apellido" required />
+                                </div>
+                            </div>
+
+                            <!-- Province (provincia select), Postal code -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-4">
+                                    <label for="province" class="form-label">Provincia</label>
+                                    <select id="province" name="province" class="form-select" required>
+                                        <option value="" selected>Selecciona una provincia</option>
+                                        <option>A Coruña</option>
+                                        <option>Álava</option>
+                                        <option>Albacete</option>
+                                        <option>Alicante</option>
+                                        <option>Almería</option>
+                                        <option>Asturias</option>
+                                        <option>Ávila</option>
+                                        <option>Badajoz</option>
+                                        <option>Barcelona</option>
+                                        <option>Bizkaia</option>
+                                        <option>Burgos</option>
+                                        <option>Cáceres</option>
+                                        <option>Cádiz</option>
+                                        <option>Cantabria</option>
+                                        <option>Castellón</option>
+                                        <option>Ciudad Real</option>
+                                        <option>Córdoba</option>
+                                        <option>Cuenca</option>
+                                        <option>Gipuzkoa</option>
+                                        <option>Girona</option>
+                                        <option>Granada</option>
+                                        <option>Guadalajara</option>
+                                        <option>Huelva</option>
+                                        <option>Huesca</option>
+                                        <option>Illes Balears</option>
+                                        <option>Jaén</option>
+                                        <option>León</option>
+                                        <option>Lleida</option>
+                                        <option>Lugo</option>
+                                        <option>Madrid</option>
+                                        <option>Málaga</option>
+                                        <option>Murcia</option>
+                                        <option>Navarra</option>
+                                        <option>Ourense</option>
+                                        <option>Palencia</option>
+                                        <option>Las Palmas</option>
+                                        <option>Pontevedra</option>
+                                        <option>La Rioja</option>
+                                        <option>Salamanca</option>
+                                        <option>Santa Cruz de Tenerife</option>
+                                        <option>Segovia</option>
+                                        <option>Sevilla</option>
+                                        <option>Soria</option>
+                                        <option>Tarragona</option>
+                                        <option>Teruel</option>
+                                        <option>Toledo</option>
+                                        <option>Valencia</option>
+                                        <option>Valladolid</option>
+                                        <option>Zamora</option>
+                                        <option>Zaragoza</option>
+                                        <option>Ceuta</option>
+                                        <option>Melilla</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 col-md-2">
+                                    <label for="postalCode" class="form-label">Código Postal</label>
+                                    <input id="postalCode" name="postalCode" type="tel" class="form-control"
+                                        placeholder="28001" inputmode="numeric" maxlength="5" pattern="\d{5}" required
+                                        spellcheck="false" />
+                                </div>
+                            </div>
+
+                            <!-- Accepted card selection -->
+                            <div class="mb-4">
+                                <fieldset class="mb-0" aria-label="Accepted cards" role="radiogroup">
+                                    <legend class="form-label mb-2">We accept:</legend>
+
+                                    <div class="p-2 bg-dark rounded d-flex gap-2 align-items-center flex-wrap">
+                                        <input class="btn-check" type="radio" name="cardBrand" id="brand-visa"
+                                            value="VISA" autocomplete="off" checked>
+                                        <label class="card-brand" for="brand-visa">VISA</label>
+
+                                        <input class="btn-check" type="radio" name="cardBrand" id="brand-mc" value="MC"
+                                            autocomplete="off">
+                                        <label class="card-brand" for="brand-mc">Mastercard</label>
+
+                                        <input class="btn-check" type="radio" name="cardBrand" id="brand-diners"
+                                            value="DINERS" autocomplete="off">
+                                        <label class="card-brand" for="brand-diners">Diners Club</label>
+
+                                        <input class="btn-check" type="radio" name="cardBrand" id="brand-amex"
+                                            value="AMEX" autocomplete="off">
+                                        <label class="card-brand" for="brand-amex">American Express</label>
+
+                                        <input class="btn-check" type="radio" name="cardBrand" id="brand-discover"
+                                            value="DISC" autocomplete="off">
+                                        <label class="card-brand" for="brand-discover">Discover</label>
+                                    </div>
+
+                                    <small class="form-text text-muted mt-2">Selecciona el tipo de tarjeta que
+                                        usarás.</small>
+                                </fieldset>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Mensaje</label>
+                                <textarea id="message" name="message" class="form-control" rows="4"
+                                    placeholder="Instrucciones (opcional)"></textarea>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-cancel">Cancelar</button>
+                                <button type="submit" class="btn btn-send">Enviar</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
